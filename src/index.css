@@ -1,0 +1,297 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Minecraft Font */
+@font-face {
+  font-family: 'Minecraft';
+  src: url('./assets/fonts/Minecraft.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Minecraft-Themed Design System */
+@layer base {
+  :root {
+    /* Core Minecraft Colors */
+    --background: 200 30% 70%; /* Sky blue */
+    --foreground: 30 40% 15%; /* Dark wood */
+
+    --card: 30 50% 35%; /* Wood brown */
+    --card-foreground: 45 80% 90%; /* Light cream */
+
+    --popover: 30 45% 25%; /* Dark wood */
+    --popover-foreground: 45 80% 90%;
+
+    --primary: 95 45% 35%; /* Grass green */
+    --primary-foreground: 45 80% 95%;
+
+    --secondary: 25 60% 25%; /* Dirt brown */
+    --secondary-foreground: 45 80% 90%;
+
+    --muted: 30 30% 50%; /* Stone gray-brown */
+    --muted-foreground: 30 20% 80%;
+
+    --accent: 95 50% 45%; /* Bright grass */
+    --accent-foreground: 30 40% 10%;
+
+    --destructive: 0 70% 45%; /* Redstone */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 40% 20%; /* Dark border */
+    --input: 30 35% 30%;
+    --ring: 95 50% 40%;
+
+    --radius: 0px; /* Pixel perfect - no border radius */
+
+    /* Minecraft specific tokens */
+    --grass: 95 45% 35%;
+    --grass-light: 95 50% 50%;
+    --dirt: 25 55% 30%;
+    --dirt-dark: 25 60% 20%;
+    --stone: 0 0% 50%;
+    --stone-dark: 0 0% 35%;
+    --wood: 30 50% 35%;
+    --wood-dark: 30 55% 22%;
+    --sky: 200 60% 65%;
+    --sky-dark: 220 50% 20%;
+    --gold: 45 90% 50%;
+    --diamond: 185 70% 55%;
+    --redstone: 0 70% 45%;
+    --emerald: 140 60% 40%;
+    
+    /* Shadows */
+    --shadow-block: 4px 4px 0px hsl(30 40% 15%);
+    --shadow-block-hover: 6px 6px 0px hsl(30 40% 12%);
+    --shadow-inset: inset 2px 2px 0px hsl(0 0% 100% / 0.2), inset -2px -2px 0px hsl(0 0% 0% / 0.3);
+    
+    /* Sidebar - keeping for compatibility */
+    --sidebar-background: 30 50% 25%;
+    --sidebar-foreground: 45 80% 90%;
+    --sidebar-primary: 95 45% 40%;
+    --sidebar-primary-foreground: 45 80% 95%;
+    --sidebar-accent: 30 45% 35%;
+    --sidebar-accent-foreground: 45 80% 90%;
+    --sidebar-border: 30 40% 20%;
+    --sidebar-ring: 95 50% 40%;
+  }
+
+  .dark {
+    --background: 220 50% 12%; /* Night sky */
+    --foreground: 45 80% 90%;
+
+    --card: 30 45% 18%;
+    --card-foreground: 45 80% 90%;
+
+    --popover: 30 40% 15%;
+    --popover-foreground: 45 80% 90%;
+
+    --primary: 95 50% 40%;
+    --primary-foreground: 30 40% 10%;
+
+    --secondary: 25 50% 20%;
+    --secondary-foreground: 45 80% 90%;
+
+    --muted: 30 25% 25%;
+    --muted-foreground: 30 20% 70%;
+
+    --accent: 95 45% 50%;
+    --accent-foreground: 30 40% 10%;
+
+    --destructive: 0 65% 40%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 30% 25%;
+    --input: 30 30% 20%;
+    --ring: 95 50% 45%;
+    
+    --sky: 220 50% 15%;
+    --sky-dark: 220 55% 8%;
+    
+    --sidebar-background: 30 40% 12%;
+    --sidebar-foreground: 45 80% 90%;
+    --sidebar-primary: 95 50% 45%;
+    --sidebar-primary-foreground: 30 40% 10%;
+    --sidebar-accent: 30 35% 20%;
+    --sidebar-accent-foreground: 45 80% 90%;
+    --sidebar-border: 30 30% 18%;
+    --sidebar-ring: 95 50% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Minecraft', monospace;
+    image-rendering: pixelated;
+  }
+
+  /* Pixel-perfect text rendering */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Minecraft', monospace;
+    text-shadow: 2px 2px 0px hsl(var(--foreground) / 0.3);
+  }
+}
+
+@layer components {
+  /* Minecraft Block Style */
+  .mc-block {
+    @apply relative border-4 transition-all duration-150;
+    border-color: hsl(var(--border));
+    box-shadow: var(--shadow-block), var(--shadow-inset);
+  }
+
+  .mc-block:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-block-hover), var(--shadow-inset);
+  }
+
+  /* Minecraft Button */
+  .mc-button {
+    @apply relative px-6 py-3 font-bold uppercase tracking-wider transition-all duration-100;
+    font-family: 'Minecraft', monospace;
+    background: linear-gradient(180deg, hsl(var(--stone)) 0%, hsl(var(--stone-dark)) 100%);
+    border: 4px solid;
+    border-color: hsl(0 0% 60%) hsl(0 0% 25%) hsl(0 0% 25%) hsl(0 0% 60%);
+    box-shadow: var(--shadow-block);
+    text-shadow: 2px 2px 0px hsl(0 0% 0% / 0.5);
+  }
+
+  .mc-button:hover {
+    background: linear-gradient(180deg, hsl(var(--stone)) 20%, hsl(var(--stone-dark)) 100%);
+    transform: translateY(-2px);
+  }
+
+  .mc-button:active {
+    transform: translateY(2px);
+    box-shadow: 2px 2px 0px hsl(30 40% 15%);
+    border-color: hsl(0 0% 25%) hsl(0 0% 60%) hsl(0 0% 60%) hsl(0 0% 25%);
+  }
+
+  .mc-button-primary {
+    background: linear-gradient(180deg, hsl(var(--grass-light)) 0%, hsl(var(--grass)) 100%);
+    border-color: hsl(95 50% 55%) hsl(95 45% 25%) hsl(95 45% 25%) hsl(95 50% 55%);
+  }
+
+  .mc-button-primary:hover {
+    background: linear-gradient(180deg, hsl(var(--grass-light)) 20%, hsl(var(--grass)) 100%);
+  }
+
+  /* Inventory Slot */
+  .mc-slot {
+    @apply relative p-2 aspect-square flex items-center justify-center;
+    background: linear-gradient(135deg, hsl(30 30% 25%) 0%, hsl(30 35% 18%) 100%);
+    border: 3px solid;
+    border-color: hsl(30 25% 15%) hsl(30 35% 40%) hsl(30 35% 40%) hsl(30 25% 15%);
+    box-shadow: inset 2px 2px 4px hsl(0 0% 0% / 0.5);
+  }
+
+  .mc-slot:hover {
+    background: linear-gradient(135deg, hsl(30 30% 30%) 0%, hsl(30 35% 22%) 100%);
+  }
+
+  /* Wooden Sign */
+  .mc-sign {
+    @apply relative p-6;
+    background: linear-gradient(180deg, hsl(var(--wood)) 0%, hsl(var(--wood-dark)) 100%);
+    border: 6px solid hsl(var(--wood-dark));
+    box-shadow: var(--shadow-block), var(--shadow-inset);
+  }
+
+  /* Dirt Block Pattern */
+  .mc-dirt {
+    background: 
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 8px,
+        hsl(var(--dirt-dark) / 0.3) 8px,
+        hsl(var(--dirt-dark) / 0.3) 16px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 8px,
+        hsl(var(--dirt-dark) / 0.2) 8px,
+        hsl(var(--dirt-dark) / 0.2) 16px
+      ),
+      linear-gradient(180deg, hsl(var(--grass)) 0%, hsl(var(--grass)) 15%, hsl(var(--dirt)) 15%, hsl(var(--dirt)) 100%);
+  }
+
+  /* Stone Pattern */
+  .mc-stone {
+    background: 
+      repeating-linear-gradient(
+        45deg,
+        hsl(var(--stone-dark) / 0.2) 0px,
+        hsl(var(--stone-dark) / 0.2) 4px,
+        transparent 4px,
+        transparent 8px
+      ),
+      linear-gradient(180deg, hsl(var(--stone)) 0%, hsl(var(--stone-dark)) 100%);
+  }
+
+  /* Pixel Border */
+  .pixel-border {
+    @apply relative;
+  }
+
+  .pixel-border::before {
+    content: '';
+    @apply absolute inset-0 pointer-events-none;
+    border: 4px solid transparent;
+    border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Crect x='0' y='0' width='4' height='4' fill='%23ffffff40'/%3E%3Crect x='4' y='0' width='4' height='4' fill='%23ffffff20'/%3E%3Crect x='8' y='0' width='4' height='4' fill='%23ffffff40'/%3E%3Crect x='0' y='4' width='4' height='4' fill='%23ffffff20'/%3E%3Crect x='8' y='4' width='4' height='4' fill='%23ffffff20'/%3E%3Crect x='0' y='8' width='4' height='4' fill='%23ffffff40'/%3E%3Crect x='4' y='8' width='4' height='4' fill='%23ffffff20'/%3E%3Crect x='8' y='8' width='4' height='4' fill='%23ffffff40'/%3E%3C/svg%3E") 4 stretch;
+  }
+}
+
+@layer utilities {
+  /* Pixelated rendering */
+  .pixelated {
+    image-rendering: pixelated;
+  }
+
+  /* Block lift animation */
+  .block-lift {
+    @apply transition-transform duration-150;
+  }
+
+  .block-lift:hover {
+    transform: translateY(-8px);
+  }
+
+  /* Text glow effect */
+  .text-glow {
+    text-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+  }
+
+  /* Minecraft text shadow */
+  .mc-text-shadow {
+    text-shadow: 2px 2px 0px hsl(var(--foreground) / 0.4);
+  }
+}
+
+/* Custom scrollbar - Minecraft style */
+::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--dirt));
+  border: 2px solid hsl(var(--dirt-dark));
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, hsl(var(--stone)) 0%, hsl(var(--stone-dark)) 100%);
+  border: 2px solid;
+  border-color: hsl(0 0% 60%) hsl(0 0% 30%) hsl(0 0% 30%) hsl(0 0% 60%);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, hsl(0 0% 55%) 0%, hsl(0 0% 40%) 100%);
+}
